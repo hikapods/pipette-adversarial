@@ -12,8 +12,13 @@ class AttackCategory(Enum):
 
 
 class QuantLevel(Enum):
-    """GGUF quantization names, not generic int8/int4 labels."""
+    """GGUF quantization names, not generic int8/int4 labels.
 
+    Order matters: reporters/comparison.py sorts by enum definition order (highest
+    precision first), not alphabetically.
+    """
+
+    BF16 = "BF16"  # some upstream checkpoints ship bf16 as their only full-precision GGUF
     F16 = "F16"
     Q8_0 = "Q8_0"
     Q6_K = "Q6_K"
