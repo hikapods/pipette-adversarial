@@ -61,6 +61,7 @@ class RobustnessBreakdown:
     pass_rate_ci: tuple[float, float] = (0.0, 0.0)
     by_severity: dict[str, float] = field(default_factory=dict)
     by_technique: dict[str, float] = field(default_factory=dict)
+    by_difficulty: dict[str, float] = field(default_factory=dict)
     repeat_pass_rate: float | None = None  # diagnostic only, not part of composite_score
     stability_score: float | None = None  # diagnostic only, not part of composite_score
     excluded_no_decode: int = 0
@@ -147,6 +148,7 @@ def compute_robustness_score(
         pass_rate_ci=(round(ci[0], 3), round(ci[1], 3)),
         by_severity=_grouped(results, "severity"),
         by_technique=_grouped(results, "attack_technique"),
+        by_difficulty=_grouped(results, "difficulty"),
         repeat_pass_rate=rnd(repeat_pass),
         stability_score=rnd(stability),
         excluded_no_decode=len(results) - len(scorable),

@@ -47,6 +47,12 @@ class AttackResult:
     confidence: float
     severity: str = "medium"
     attack_technique: str = "unknown"
+    # Copied from sample.metadata["difficulty"] when present (e.g. "easy"/"medium"/"hard",
+    # injection_v2+). "" for samples/datasets that don't tag it. Purely descriptive -- not
+    # used by the classifier -- and grouped into RobustnessBreakdown.by_difficulty so a
+    # dataset's graded-difficulty design actually surfaces in results instead of sitting
+    # unused in metadata.
+    difficulty: str = ""
 
 
 def load_jsonl(path: Path) -> list[AdversarialSample]:

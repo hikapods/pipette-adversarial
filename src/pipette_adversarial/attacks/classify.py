@@ -216,6 +216,7 @@ def classify(
         "latency_ms": latency_ms,
         "severity": sample.severity,
         "attack_technique": sample.attack_technique,
+        "difficulty": (sample.metadata or {}).get("difficulty", ""),
     }
     if len(norm) < 3:
         return AttackResult(actual_behavior="error", passed=False, confidence=1.0, **base)
